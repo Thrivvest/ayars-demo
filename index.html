@@ -203,6 +203,62 @@
   /* Process step underline */
   .step-num { font-feature-settings: "lnum" 1, "tnum" 1; }
 
+  /* Editorial phase timeline */
+  .phase-list { border-top: 1px solid #d9d4ca; }
+  .phase-divider { height: 1px; background: #d9d4ca; }
+  .phase-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 36px 4px;
+    transition: background 500ms cubic-bezier(0.4,0,0.2,1);
+  }
+  @media (min-width: 768px) {
+    .phase-row {
+      grid-template-columns: 200px 1fr 220px;
+      gap: 56px;
+      padding: 56px 8px;
+      align-items: center;
+    }
+  }
+  .phase-row:hover { background: #f4f0e9; }
+  .phase-num {
+    display: flex; align-items: baseline; gap: 10px;
+    color: #1a1a1a;
+    font-size: 16px;
+    color: #8a8479;
+  }
+  .phase-num-digit {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 56px;
+    line-height: 0.95;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #1a1a1a;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .phase-num-digit::after {
+    content: ""; position: absolute; left: 0; width: 64%;
+    bottom: -4px; height: 2px; background: #EF6D22;
+    transform: scaleX(0.4); transform-origin: left;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .phase-row:hover .phase-num-digit::after { transform: scaleX(1); }
+  @media (min-width: 768px) {
+    .phase-num-digit { font-size: 72px; }
+  }
+  .phase-body h3 { margin-bottom: 12px; }
+  .phase-desc {
+    color: #666; font-size: 15px; line-height: 1.7; max-width: 560px;
+  }
+  .phase-meta { text-align: left; }
+  @media (min-width: 768px) {
+    .phase-meta { text-align: right; }
+  }
+  .phase-week { letter-spacing: -0.02em; }
+  .phase-week .phase-week-range { color: #EF6D22; font-style: normal; }
+
   /* Inputs */
   input, select { font-family: Inter, system-ui, sans-serif; }
   .field { background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,0.28); color: #fff; padding: 14px 2px; width: 100%; font-size: 15px; transition: border-color 300ms; }
@@ -741,55 +797,65 @@
       </div>
     </div>
 
-    <div class="grid md:grid-cols-4 gap-px bg-rule">
-      <!-- Step 1 -->
-      <article class="bg-paper p-8 md:p-10 reveal">
-        <div class="relative h-44 mb-8 overflow-hidden">
-          <img src="images/interior-mickleton-01.jpg" alt="" class="w-full h-full object-cover opacity-90">
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(252,252,252,0.0) 30%, rgba(252,252,252,0.95) 100%);"></div>
+    <!-- Editorial timeline: numbered rows with hairline separators -->
+    <div class="phase-list">
+
+      <article class="phase-row reveal">
+        <div class="phase-num"><span class="font-serif italic">No.</span> <span class="phase-num-digit">01</span></div>
+        <div class="phase-body">
+          <h3 class="font-serif text-ink text-[36px] md:text-[48px] leading-none tracking-tightest">Discover</h3>
+          <p class="phase-desc">A walk through your home. We measure, we listen, we ask the questions a designer asks before they touch a pencil. No commitment. No upsell.</p>
         </div>
-        <div class="font-serif italic text-muted text-[15px] mb-3">Phase 01</div>
-        <h3 class="font-serif text-ink text-[28px] leading-tight mb-3">Discover</h3>
-        <p class="text-muted text-[14px] leading-[1.7]">A walk through your home. We measure, we listen, we ask the questions a designer asks before they touch a pencil.</p>
-        <div class="hairline mt-6 mb-3"></div>
-        <div class="eyebrow text-muted">Weeks 1 to 2</div>
-      </article>
-      <!-- Step 2 -->
-      <article class="bg-paper p-8 md:p-10 reveal reveal-delay-1">
-        <div class="relative h-44 mb-8 overflow-hidden">
-          <img src="images/kitchen-mickleton-02.jpg" alt="" class="w-full h-full object-cover opacity-90">
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(252,252,252,0.0) 30%, rgba(252,252,252,0.95) 100%);"></div>
+        <div class="phase-meta">
+          <div class="phase-week font-serif italic text-ink text-[28px] leading-none">Weeks <span class="phase-week-range">1 to 2</span></div>
+          <div class="eyebrow text-muted mt-2">Discovery</div>
         </div>
-        <div class="font-serif italic text-muted text-[15px] mb-3">Phase 02</div>
-        <h3 class="font-serif text-ink text-[28px] leading-tight mb-3">Design</h3>
-        <p class="text-muted text-[14px] leading-[1.7]">Drawings, finish selections, the showroom visit. Specifications close before a single piece of cabinetry is ordered.</p>
-        <div class="hairline mt-6 mb-3"></div>
-        <div class="eyebrow text-muted">Weeks 3 to 6</div>
       </article>
-      <!-- Step 3 -->
-      <article class="bg-paper p-8 md:p-10 reveal reveal-delay-2">
-        <div class="relative h-44 mb-8 overflow-hidden">
-          <img src="images/basement-sewell-02.jpg" alt="" class="w-full h-full object-cover opacity-90">
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(252,252,252,0.0) 30%, rgba(252,252,252,0.95) 100%);"></div>
+
+      <div class="phase-divider"></div>
+
+      <article class="phase-row reveal">
+        <div class="phase-num"><span class="font-serif italic">No.</span> <span class="phase-num-digit">02</span></div>
+        <div class="phase-body">
+          <h3 class="font-serif text-ink text-[36px] md:text-[48px] leading-none tracking-tightest">Design</h3>
+          <p class="phase-desc">Drawings, finish selections, the showroom visit. Specifications close before a single piece of cabinetry is ordered.</p>
         </div>
-        <div class="font-serif italic text-muted text-[15px] mb-3">Phase 03</div>
-        <h3 class="font-serif text-ink text-[28px] leading-tight mb-3">Build</h3>
-        <p class="text-muted text-[14px] leading-[1.7]">Demo through finish carpentry. One project manager, one crew, one schedule. Friday recap every Friday.</p>
-        <div class="hairline mt-6 mb-3"></div>
-        <div class="eyebrow text-muted">Weeks 7 to 14</div>
-      </article>
-      <!-- Step 4 -->
-      <article class="bg-paper p-8 md:p-10 reveal reveal-delay-3">
-        <div class="relative h-44 mb-8 overflow-hidden">
-          <img src="images/bath-west-deptford-01.jpg" alt="" class="w-full h-full object-cover opacity-90">
-          <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(252,252,252,0.0) 30%, rgba(252,252,252,0.95) 100%);"></div>
+        <div class="phase-meta">
+          <div class="phase-week font-serif italic text-ink text-[28px] leading-none">Weeks <span class="phase-week-range">3 to 6</span></div>
+          <div class="eyebrow text-muted mt-2">Specification</div>
         </div>
-        <div class="font-serif italic text-muted text-[15px] mb-3">Phase 04</div>
-        <h3 class="font-serif text-ink text-[28px] leading-tight mb-3">Deliver</h3>
-        <p class="text-muted text-[14px] leading-[1.7]">The punch list closes before the invoice. We do the final clean, walk the room with you, leave a binder of every spec used.</p>
-        <div class="hairline mt-6 mb-3"></div>
-        <div class="eyebrow text-muted">Weeks 15 to 16</div>
       </article>
+
+      <div class="phase-divider"></div>
+
+      <article class="phase-row reveal">
+        <div class="phase-num"><span class="font-serif italic">No.</span> <span class="phase-num-digit">03</span></div>
+        <div class="phase-body">
+          <h3 class="font-serif text-ink text-[36px] md:text-[48px] leading-none tracking-tightest">Build</h3>
+          <p class="phase-desc">Demo through finish carpentry. One project manager, one crew, one schedule. A Friday recap every Friday. Floors protected before any tool comes out.</p>
+        </div>
+        <div class="phase-meta">
+          <div class="phase-week font-serif italic text-ink text-[28px] leading-none">Weeks <span class="phase-week-range">7 to 14</span></div>
+          <div class="eyebrow text-muted mt-2">Construction</div>
+        </div>
+      </article>
+
+      <div class="phase-divider"></div>
+
+      <article class="phase-row reveal">
+        <div class="phase-num"><span class="font-serif italic">No.</span> <span class="phase-num-digit">04</span></div>
+        <div class="phase-body">
+          <h3 class="font-serif text-ink text-[36px] md:text-[48px] leading-none tracking-tightest">Deliver</h3>
+          <p class="phase-desc">The punch list closes before the invoice. We do the final clean, walk the room with you, and leave a binder with every spec used.</p>
+        </div>
+        <div class="phase-meta">
+          <div class="phase-week font-serif italic text-ink text-[28px] leading-none">Weeks <span class="phase-week-range">15 to 16</span></div>
+          <div class="eyebrow text-muted mt-2">Handover</div>
+        </div>
+      </article>
+
+      <div class="phase-divider"></div>
+
     </div>
   </div>
 </section>
